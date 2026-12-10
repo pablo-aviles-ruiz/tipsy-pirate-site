@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Tipsy Pirate on the App Store</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script>
+// Sends visitors straight to the App Store. ?c=name sets the campaign.
+(function () {
+  var c = new URLSearchParams(location.search).get('c') || 'site-get';
+  c = c.replace(/[^a-z0-9-]/gi, '').slice(0, 40) || 'site-get';
+  window.storeUrl = 'https://apps.apple.com/app/apple-store/id6845182463?pt=128703934&ct=' + c + '&mt=8';
+  location.replace(window.storeUrl);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/app/apple-store/id6845182463?pt=128703934&ct=site-get&mt=8"></noscript>
+</head>
+<body>
+<header>
+  <a href="../"><img class="icon" src="../icon.png" alt="Tipsy Pirate app icon: a skull in a red bandana"></a>
+  <h1>Tipsy Pirate</h1>
+  <p>Hoisting the sails to the App Store…</p>
+  <nav><a id="store" href="https://apps.apple.com/app/apple-store/id6845182463?pt=128703934&ct=site-get&mt=8">Download on the App Store</a></nav>
+</header>
+<script>document.getElementById('store').href = window.storeUrl;</script>
+</body>
+</html>
