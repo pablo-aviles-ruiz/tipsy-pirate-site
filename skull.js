@@ -1,26 +1,27 @@
-// The skull at the top of every page complains when poked.
+// The skull complains when poked. Works for the skull in the phone (home page) and the icon on the other pages.
 (function () {
-  var skull = document.querySelector('.skull');
-  var bubble = document.querySelector('.bubble');
-  if (!skull || !bubble) return;
+  var button = document.querySelector('.poke, .skull');
+  var bubble = document.querySelector('.bubble, .says');
+  if (!button || !bubble) return;
+  var shaker = button.closest('.phone') || button;
   var lines = [
-    'Oi. Hands off the bandana.',
-    'I was a captain once, you know.',
-    'That is my eye socket.',
-    'Do I come to your house and poke you?',
-    'Stop that. I bruise easy. I am mostly bone.',
-    'The bar is that way. Probably. Leave me be.',
-    'Poke me again and I point you at a library.',
-    'Arrr. That one tickled. Do not tell the crew.',
-    'I have been dead three hundred years and this is my Tuesday.',
-    'Fine. You win. Go download the app.'
+    'Oi! Hands off me bandana!',
+    'I was a captain once, ye know.',
+    'That be me eye socket, ye bilge rat!',
+    'Do I sail to yer house and poke ye?',
+    'Belay that! I bruise easy. I be mostly bone.',
+    'The tavern be that way. Probably. Leave me be.',
+    'Poke me again and I point ye at a library.',
+    'Arrr. That one tickled. Tell the crew and ye walk the plank.',
+    'Three hundred years dead and this be me Tuesday.',
+    'Fine. Ye win. Go fetch the app, ye scallywag.'
   ];
   var i = 0;
-  skull.addEventListener('click', function () {
+  button.addEventListener('click', function () {
     bubble.textContent = lines[i % lines.length];
     i += 1;
-    skull.classList.remove('poked');
-    void skull.offsetWidth; // restart the animation
-    skull.classList.add('poked');
+    shaker.classList.remove('poked');
+    void shaker.offsetWidth; // restart the animation
+    shaker.classList.add('poked');
   });
 })();
